@@ -22,7 +22,7 @@ func ReadFlag() {
 	flag.StringVar(&VendorsArg, "vendors", path.Join(base, "vendors.yaml"), "Fichier des vendors")
 	flag.BoolVar(&MustVerbose, "verbose", false, "Activer la verbosite")
 	flag.StringVar(&FilterArg, "filter", "", "Filter les transaction selon un vendor")
-	flag.StringVar(&ConfigArg, "config", path.Join(base, "configs.yaml"), "Chemin du fichier configuration")
+	flag.StringVar(&ConfigArg, "config", "", "Chemin du fichier configuration")
 	flag.Parse()
 
 	strings.TrimSpace(FileArg)

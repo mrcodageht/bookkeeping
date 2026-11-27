@@ -1,6 +1,7 @@
 package internal
 
 import (
+	"embed"
 	"os"
 
 	"go.yaml.in/yaml/v4"
@@ -17,6 +18,16 @@ func LoadConfig(configFile string) (*model.Config, error) {
 	configs := &model.Config{}
 	err := load(configFile, configs)
 	return configs, err
+}
+
+func LoadConfigFromEmbed(fs embed.FS) (*model.Config, error) {
+	c := &model.Config{}
+	f, err := fs.ReadFile("resources/configs.yaml")
+	if err != nil {
+		return c, err
+	}
+	err = yaml.Unmarshal(f, c)
+	return c, err
 }
 
 func load(filepath string, model any) error {

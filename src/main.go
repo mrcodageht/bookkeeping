@@ -2,20 +2,24 @@ package main
 
 import (
 	"cmp"
+	"embed"
 	"fmt"
 	"log"
 	"os"
 	"path"
 	"slices"
+
 	"strings"
 
+	figure "github.com/common-nighthawk/go-figure"
 	"mrccommunity.com/bookkeping/src/internal"
 	"mrccommunity.com/bookkeping/src/internal/matcher"
 	"mrccommunity.com/bookkeping/src/internal/model"
 	"mrccommunity.com/bookkeping/src/internal/parser"
-
-	figure "github.com/common-nighthawk/go-figure"
 )
+
+//go:embed resources/*
+var resources embed.FS
 
 func main() {
 	var configs *model.Config
@@ -29,7 +33,11 @@ func main() {
 		synopsis()
 	}
 
-	configs, err = internal.LoadConfig(internal.ConfigArg)
+	if internal.ConfigArg == "" {
+		configs, err = internal.LoadConfigFromEmbed(resources)
+	} else {
+		configs, err = internal.LoadConfig(internal.ConfigArg)
+	}
 	logAndFail(err)
 
 	banner(configs)

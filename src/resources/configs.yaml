@@ -1,5 +1,5 @@
 name: Bookkeeping
-version: "1.0.0"
+version: "1.1.0"
 output:
   error: output.err.csv
   result: bookkeeping.csv

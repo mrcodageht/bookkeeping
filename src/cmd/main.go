@@ -13,17 +13,26 @@ import (
 	"mrccommunity.com/bookkeping/src/internal/matcher"
 	"mrccommunity.com/bookkeping/src/internal/model"
 	"mrccommunity.com/bookkeping/src/internal/parser"
+
+	figure "github.com/common-nighthawk/go-figure"
 )
 
 func main() {
+	var configs *model.Config
+	var err error
 
 	base := internal.GetBase()
 
 	fmt.Println(base)
 	internal.ReadFlag()
-	if len(internal.FileArg) == 0 && len(internal.DirArg) == 0 {
+	if internal.FileArg == "" && internal.DirArg == "" {
 		synopsis()
 	}
+
+	configs, err = internal.LoadConfig(internal.ConfigArg)
+	logAndFail(err)
+
+	banner(configs)
 
 	isDir := len(internal.DirArg) > 0
 
@@ -38,12 +47,7 @@ func main() {
 		}
 	}
 	var transactions []*model.Transaction
-	var err error
 	var vendors *model.VendorsYAML
-	var configs *model.Config
-
-	configs, err = internal.LoadConfig(internal.ConfigArg)
-	logAndFail(err)
 
 	vendors, err = internal.LoadVendor(internal.VendorsArg)
 	logAndFail(err)
@@ -151,4 +155,19 @@ func filter(transactions []*model.Transaction, f string) []*model.Transaction {
 		}
 	}
 	return slices.Clip(tmp)
+}
+
+func banner(c *model.Config) {
+	myFigure := figure.NewFigure(
+		c.Name,
+		"",
+		true,
+	)
+
+	version := fmt.Sprintf("Version : %s", c.Version)
+	myFigure.Print()
+	fmt.Println(version)
+	fmt.Println("Starting application...")
+	fmt.Println(strings.Repeat("=", 80))
+	println()
 }

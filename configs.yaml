@@ -1,3 +1,5 @@
+name: Bookkeeping
+version: "1.0.0"
 output:
-  error: /home/mrcodage/dev/golang/mrccommunity.com/bookkeping/output/output.err.csv
-  result: /home/mrcodage/dev/golang/mrccommunity.com/bookkeping/output/bookkeeping.csv
+  error: output.err.csv
+  result: bookkeeping.csv
